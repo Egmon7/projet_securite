@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Janus Vault — Coffre-fort numérique sécurisé</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            btn: '#181818',
+            cta: '#100f12',
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .hero-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
+      -webkit-mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
+    }
+  </style>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="font-sans bg-white text-gray-900 antialiased overflow-x-hidden">
+
+  <!-- Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
+      <a href="index.html" class="font-semibold text-cta text-lg">Janus Vault</a>
+      <a href="login.html"
+        class="px-4 py-2 text-sm font-medium text-white bg-btn rounded-xl hover:opacity-90 transition-opacity">
+        Connexion
+      </a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative min-h-screen flex flex-col items-center justify-center pt-16 overflow-hidden">
+    <div class="hero-grid absolute inset-0 pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center">
+      <h1 class="text-3xl sm:text-5xl md:text-6xl font-bold text-gray-900 leading-tight tracking-tight">
+        Protégez vos documents<br>identitaires en toute sécurité
+      </h1>
+
+      <p class="mt-6 text-base sm:text-lg text-gray-500 leading-relaxed max-w-2xl mx-auto">
+        Stockez, consultez et gérez vos pièces d'identité, passeports et certificats
+        dans un coffre-fort numérique chiffré. Authentification forte et confidentialité garantie.
+      </p>
+
+      <div class="mt-10 flex justify-center">
+        <a href="login.html"
+          class="w-full sm:w-auto px-8 py-3.5 text-sm font-semibold text-white bg-btn rounded-xl hover:opacity-90 transition-opacity">
+          Se connecter
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fonctionnalités -->
+  <section id="fonctionnalites" class="py-12 sm:py-20 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl sm:text-4xl font-bold text-cta">Fonctionnalités</h2>
+        <p class="mt-4 text-gray-500 max-w-2xl mx-auto">
+          Tout ce dont vous avez besoin pour protéger et gérer vos documents identitaires.
+        </p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-md transition-shadow">
+          <div class="w-10 h-10 bg-gray-100 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-5 h-5 text-cta" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-cta">Chiffrement avancé des documents</h3>
+          <p class="mt-2 text-sm text-gray-500">Vos fichiers sont chiffrés en AES-256 avant d'être stockés sur nos serveurs.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-md transition-shadow">
+          <div class="w-10 h-10 bg-gray-100 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-5 h-5 text-cta" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-cta">Authentification multifacteur (MFA)</h3>
+          <p class="mt-2 text-sm text-gray-500">Protégez votre compte avec un second facteur via Google Authenticator.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-md transition-shadow">
+          <div class="w-10 h-10 bg-gray-100 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-5 h-5 text-cta" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-cta">Stockage sécurisé</h3>
+          <p class="mt-2 text-sm text-gray-500">Vos documents sont isolés et stockés dans une infrastructure conteneurisée.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-md transition-shadow">
+          <div class="w-10 h-10 bg-gray-100 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-5 h-5 text-cta" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-cta">Gestion des documents</h3>
+          <p class="mt-2 text-sm text-gray-500">Téléversez, consultez, téléchargez et supprimez vos documents facilement.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-md transition-shadow">
+          <div class="w-10 h-10 bg-gray-100 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-5 h-5 text-cta" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-cta">Historique des activités</h3>
+          <p class="mt-2 text-sm text-gray-500">Chaque action est journalisée pour garantir la traçabilité et la transparence.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-md transition-shadow">
+          <div class="w-10 h-10 bg-gray-100 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-5 h-5 text-cta" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-cta">Tableau de bord de sécurité</h3>
+          <p class="mt-2 text-sm text-gray-500">Visualisez l'état de votre coffre et les dernières connexions en un coup d'œil.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pourquoi Janus Vault -->
+  <section id="pourquoi" class="py-12 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl sm:text-4xl font-bold text-cta">Pourquoi Janus Vault ?</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="text-center">
+          <p class="text-4xl font-bold text-cta">100%</p>
+          <p class="mt-2 font-semibold text-cta">Protection des données sensibles</p>
+          <p class="mt-2 text-sm text-gray-500">Chiffrement de bout en bout pour tous vos documents.</p>
+        </div>
+        <div class="text-center">
+          <p class="text-4xl font-bold text-cta">MFA</p>
+          <p class="mt-2 font-semibold text-cta">Accès sécurisé</p>
+          <p class="mt-2 text-sm text-gray-500">Double authentification obligatoire pour chaque connexion.</p>
+        </div>
+        <div class="text-center">
+          <p class="text-4xl font-bold text-cta">Simple</p>
+          <p class="mt-2 font-semibold text-cta">Gestion simplifiée</p>
+          <p class="mt-2 text-sm text-gray-500">Interface intuitive pour gérer tous vos documents au même endroit.</p>
+        </div>
+        <div class="text-center">
+          <p class="text-4xl font-bold text-cta">Docker</p>
+          <p class="mt-2 font-semibold text-cta">Architecture moderne</p>
+          <p class="mt-2 text-sm text-gray-500">Infrastructure conteneurisée, portable et maintenable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comment ça fonctionne -->
+  <section id="comment" class="py-12 sm:py-20 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl sm:text-4xl font-bold text-cta">Comment ça fonctionne ?</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="relative text-center">
+          <div class="w-12 h-12 bg-btn text-white rounded-full flex items-center justify-center text-lg font-bold mx-auto">1</div>
+          <h3 class="mt-4 font-semibold text-cta">Créer un compte</h3>
+          <p class="mt-2 text-sm text-gray-500">Inscrivez-vous avec votre email et un mot de passe sécurisé.</p>
+        </div>
+        <div class="relative text-center">
+          <div class="w-12 h-12 bg-btn text-white rounded-full flex items-center justify-center text-lg font-bold mx-auto">2</div>
+          <h3 class="mt-4 font-semibold text-cta">Activer le MFA</h3>
+          <p class="mt-2 text-sm text-gray-500">Scannez le QR code avec Google Authenticator pour activer le second facteur.</p>
+        </div>
+        <div class="relative text-center">
+          <div class="w-12 h-12 bg-btn text-white rounded-full flex items-center justify-center text-lg font-bold mx-auto">3</div>
+          <h3 class="mt-4 font-semibold text-cta">Déposer les documents</h3>
+          <p class="mt-2 text-sm text-gray-500">Téléversez vos pièces d'identité, elles sont chiffrées automatiquement.</p>
+        </div>
+        <div class="relative text-center">
+          <div class="w-12 h-12 bg-btn text-white rounded-full flex items-center justify-center text-lg font-bold mx-auto">4</div>
+          <h3 class="mt-4 font-semibold text-cta">Accéder en sécurité</h3>
+          <p class="mt-2 text-sm text-gray-500">Consultez et téléchargez vos documents à tout moment, en toute confidentialité.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Témoignages -->
+  <section id="temoignages" class="py-12 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl sm:text-4xl font-bold text-cta">Ce que disent nos utilisateurs</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl border border-gray-100 p-6">
+          <p class="text-sm text-gray-500 leading-relaxed">« Enfin une solution simple pour stocker mon passeport et ma carte d'identité en ligne sans craindre pour leur sécurité. Le MFA me rassure. »</p>
+          <div class="mt-4 flex items-center gap-3">
+            <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-sm font-semibold text-cta">SM</div>
+            <div>
+              <p class="text-sm font-semibold text-cta">Sophie Martin</p>
+              <p class="text-xs text-gray-400">Consultante indépendante</p>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-gray-100 p-6">
+          <p class="text-sm text-gray-500 leading-relaxed">« L'interface est claire et le processus de chiffrement transparent. Je recommande Janus Vault à toute personne soucieuse de sa vie privée. »</p>
+          <div class="mt-4 flex items-center gap-3">
+            <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-sm font-semibold text-cta">KD</div>
+            <div>
+              <p class="text-sm font-semibold text-cta">Karim Diallo</p>
+              <p class="text-xs text-gray-400">Étudiant en droit</p>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-gray-100 p-6">
+          <p class="text-sm text-gray-500 leading-relaxed">« J'utilise Janus Vault pour centraliser tous mes documents administratifs. L'historique des activités est un vrai plus pour la tranquillité d'esprit. »</p>
+          <div class="mt-4 flex items-center gap-3">
+            <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-sm font-semibold text-cta">AL</div>
+            <div>
+              <p class="text-sm font-semibold text-cta">Amélie Leroy</p>
+              <p class="text-xs text-gray-400">Entrepreneure</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-12 sm:py-20 bg-gray-50">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl sm:text-4xl font-bold text-cta">Questions fréquentes</h2>
+      </div>
+      <div class="space-y-4">
+        <details class="bg-white rounded-2xl border border-gray-100 group">
+          <summary class="flex items-center justify-between p-5 cursor-pointer font-semibold text-cta">
+            Les documents sont-ils chiffrés ?
+            <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <p class="px-5 pb-5 text-sm text-gray-500">Oui. Chaque document est chiffré en AES-256 avant d'être stocké. Personne ne peut lire le contenu sans les clés de déchiffrement.</p>
+        </details>
+        <details class="bg-white rounded-2xl border border-gray-100 group">
+          <summary class="flex items-center justify-between p-5 cursor-pointer font-semibold text-cta">
+            Qui peut accéder à mes fichiers ?
+            <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <p class="px-5 pb-5 text-sm text-gray-500">Uniquement vous. Les administrateurs de la plateforme n'ont accès qu'aux métadonnées (nom, taille, date), jamais au contenu de vos documents.</p>
+        </details>
+        <details class="bg-white rounded-2xl border border-gray-100 group">
+          <summary class="flex items-center justify-between p-5 cursor-pointer font-semibold text-cta">
+            Que se passe-t-il si j'oublie mon mot de passe ?
+            <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <p class="px-5 pb-5 text-sm text-gray-500">Vous pouvez réinitialiser votre mot de passe via un lien envoyé par email. Pour des raisons de sécurité, vos documents restent chiffrés et accessibles après réinitialisation.</p>
+        </details>
+        <details class="bg-white rounded-2xl border border-gray-100 group">
+          <summary class="flex items-center justify-between p-5 cursor-pointer font-semibold text-cta">
+            Comment fonctionne le MFA ?
+            <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <p class="px-5 pb-5 text-sm text-gray-500">Après votre mot de passe, un code à 6 chiffres généré par Google Authenticator est demandé. Ce second facteur empêche toute connexion non autorisée, même si votre mot de passe est compromis.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <section id="register" class="py-12 sm:py-20">
+    <div class="max-w-3xl mx-auto px-6 text-center">
+      <h2 class="text-3xl sm:text-4xl font-bold text-cta">Prêt à sécuriser vos documents ?</h2>
+      <p class="mt-4 text-gray-500">Rejoignez Janus Vault et protégez vos documents identitaires dès aujourd'hui.</p>
+      <a href="register.html"
+        class="block sm:inline-block w-full sm:w-auto mt-8 px-8 py-3.5 text-center text-sm font-semibold text-white bg-btn rounded-xl hover:opacity-90 transition-opacity">
+        Créer un compte gratuitement
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-cta text-white py-10 sm:py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div>
+          <p class="font-semibold text-lg">Janus Vault</p>
+          <p class="mt-3 text-sm text-gray-400">Coffre-fort numérique hautement sécurisé pour vos documents identitaires.</p>
+        </div>
+        <div>
+          <p class="font-semibold text-sm">Liens rapides</p>
+          <ul class="mt-3 space-y-2 text-sm text-gray-400">
+            <li><a href="#fonctionnalites" class="hover:text-white transition-colors">Fonctionnalités</a></li>
+            <li><a href="#comment" class="hover:text-white transition-colors">Comment ça marche</a></li>
+            <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
+            <li><a href="login.html" class="hover:text-white transition-colors">Connexion</a></li>
+            <li><a href="register.html" class="hover:text-white transition-colors">Inscription</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold text-sm">Légal</p>
+          <ul class="mt-3 space-y-2 text-sm text-gray-400">
+            <li><a href="#" class="hover:text-white transition-colors">Politique de confidentialité</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Conditions d'utilisation</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold text-sm">Réseaux sociaux</p>
+          <div class="mt-3 flex gap-4">
+            <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="LinkedIn">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Twitter">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="GitHub">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="mt-12 pt-8 border-t border-white/10 text-center text-sm text-gray-400">
+        &copy; 2026 Janus Vault. Tous droits réservés.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

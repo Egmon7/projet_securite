@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centre de sécurité — Janus Vault</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','system-ui','sans-serif']},colors:{btn:'#181818',cta:'#100f12'}}}}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-role="user" data-page="security" class="font-sans bg-gray-50 text-gray-900 antialiased overflow-x-hidden">
+  <div id="sidebar-overlay" class="fixed inset-0 bg-black/40 z-40 hidden lg:hidden"></div>
+  <div class="flex min-h-screen">
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-[min(17rem,85vw)] sm:w-64 bg-white border-r border-gray-100 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="h-16 flex items-center px-4 sm:px-6 border-b border-gray-100 min-w-0"><a href="index.html" class="font-bold text-cta text-base sm:text-lg truncate">Janus Vault</a></div>
+      <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto">
+        <a data-nav="dashboard" href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-500 hover:bg-gray-50 font-medium text-sm transition-colors">Tableau de bord</a>
+        <a data-nav="documents" href="documents.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-500 hover:bg-gray-50 font-medium text-sm transition-colors">Mes documents</a>
+        <a data-nav="activity" href="activity.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-500 hover:bg-gray-50 font-medium text-sm transition-colors">Journal des activités</a>
+        <a data-nav="security" href="security.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-500 hover:bg-gray-50 font-medium text-sm transition-colors">Centre de sécurité</a>
+        <a data-nav="settings" href="settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-500 hover:bg-gray-50 font-medium text-sm transition-colors">Paramètres</a>
+      </nav>
+    </aside>
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-white border-b border-gray-100 flex items-center justify-between px-4 lg:px-8 gap-4">
+        <button id="menu-btn" type="button" class="lg:hidden p-2 rounded-lg hover:bg-gray-100" aria-label="Menu"><svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div id="user-menu" class="relative ml-auto">
+          <button id="user-menu-btn" type="button" class="flex items-center gap-2 pl-2 pr-3 py-1 rounded-xl hover:bg-gray-50 transition-colors" aria-expanded="false" aria-controls="user-menu-dropdown" aria-label="Menu utilisateur">
+            <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center text-sm font-semibold text-btn" data-user-initials>--</div>
+            <div class="text-left min-w-0 max-w-[9rem] sm:max-w-none">
+              <p class="text-sm font-medium text-cta leading-tight truncate" data-user-name>Utilisateur</p>
+              <p class="text-xs text-gray-400 truncate hidden sm:block" data-user-role>Rôle</p>
+            </div>
+            <svg class="w-4 h-4 text-gray-400 hidden sm:block shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="user-menu-dropdown" class="hidden absolute right-0 top-full mt-2 w-48 bg-white border border-gray-100 rounded-xl shadow-lg py-1 z-50">
+            <a href="profile.html" class="block px-4 py-2.5 text-sm font-medium text-cta hover:bg-gray-50">Voir profil</a>
+            <a href="#" data-logout class="block px-4 py-2.5 text-sm font-medium text-red-500 hover:bg-red-50">Déconnexion</a>
+          </div>
+        </div>
+      </header>
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 overflow-x-hidden overflow-y-auto">
+        <h1 class="text-2xl font-bold text-cta mb-2">Centre de sécurité</h1>
+        <p class="text-sm text-gray-500 mb-8">État de la protection de votre compte et de vos documents.</p>
+
+        <!-- Niveau sécurité -->
+        <div class="bg-btn rounded-2xl p-6 text-white mb-6">
+          <p class="text-sm text-white/70">Niveau de sécurité du compte</p>
+          <p class="text-3xl font-bold mt-1">Élevé — 92/100</p>
+          <div class="mt-4 h-2 bg-white/20 rounded-full overflow-hidden">
+            <div class="h-full bg-green-400 rounded-full" style="width: 92%"></div>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+          <div class="bg-white rounded-2xl border border-gray-100 p-5">
+            <p class="text-sm text-gray-500">Chiffrement</p>
+            <p class="mt-1 font-semibold text-green-600">Actif — AES-256</p>
+            <p class="text-xs text-gray-400 mt-2">Tous vos documents sont chiffrés au repos.</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-gray-100 p-5">
+            <p class="text-sm text-gray-500">MFA</p>
+            <p class="mt-1 font-semibold text-green-600">Activé</p>
+            <p class="text-xs text-gray-400 mt-2">Google Authenticator configuré.</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-gray-100 p-5">
+            <p class="text-sm text-gray-500">Mot de passe</p>
+            <p class="mt-1 font-semibold text-cta">Fort</p>
+            <p class="text-xs text-gray-400 mt-2">Dernière modification : 15/06/2026</p>
+          </div>
+        </div>
+
+        <!-- Alertes -->
+        <section class="bg-white rounded-2xl border border-gray-100 p-5 mb-6">
+          <h2 class="font-semibold text-cta mb-4">Alertes de sécurité</h2>
+          <div class="space-y-3">
+            <div class="flex items-start gap-3 p-3 bg-red-50 rounded-xl border border-red-100">
+              <span class="w-2 h-2 mt-1.5 bg-red-500 rounded-full shrink-0"></span>
+              <div>
+                <p class="text-sm font-medium text-red-800">Tentative de connexion échouée</p>
+                <p class="text-xs text-red-600">01/07/2026 · IP 45.33.12.88 · Appareil inconnu</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Historique connexions -->
+        <section class="bg-white rounded-2xl border border-gray-100 p-5 mb-6">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-semibold text-cta">Historique des connexions</h2>
+            <a href="activity.html" class="text-xs font-medium text-btn hover:opacity-80">Voir tout</a>
+          </div>
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between py-2 border-b border-gray-50">
+              <span class="text-cta">04/07/2026 22:15 · Chrome · Windows</span>
+              <span class="text-gray-400">192.168.1.12</span>
+            </div>
+            <div class="flex justify-between py-2 border-b border-gray-50">
+              <span class="text-cta">02/07/2026 09:30 · Firefox · Windows</span>
+              <span class="text-gray-400">192.168.1.12</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Conseils -->
+        <section class="bg-white rounded-2xl border border-gray-100 p-5">
+          <h2 class="font-semibold text-cta mb-4">Conseils de sécurité</h2>
+          <ul class="space-y-2 text-sm text-gray-500">
+            <li>· Utilisez un mot de passe unique et complexe.</li>
+            <li>· Gardez le MFA activé en permanence.</li>
+            <li>· Ne partagez jamais vos codes de récupération.</li>
+            <li>· Vérifiez régulièrement le journal d'activité.</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

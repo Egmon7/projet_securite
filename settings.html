@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paramètres — Janus Vault</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','system-ui','sans-serif']},colors:{btn:'#181818',cta:'#100f12'}}}}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-role="user" data-page="settings" class="font-sans bg-gray-50 text-gray-900 antialiased overflow-x-hidden">
+  <div id="sidebar-overlay" class="fixed inset-0 bg-black/40 z-40 hidden lg:hidden"></div>
+  <div class="flex min-h-screen">
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-[min(17rem,85vw)] sm:w-64 bg-white border-r border-gray-100 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="h-16 flex items-center px-4 sm:px-6 border-b border-gray-100 min-w-0"><a href="index.html" class="font-bold text-cta text-base sm:text-lg truncate">Janus Vault</a></div>
+      <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto">
+        <a data-nav="dashboard" href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-500 hover:bg-gray-50 font-medium text-sm transition-colors">Tableau de bord</a>
+        <a data-nav="documents" href="documents.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-500 hover:bg-gray-50 font-medium text-sm transition-colors">Mes documents</a>
+        <a data-nav="activity" href="activity.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-500 hover:bg-gray-50 font-medium text-sm transition-colors">Journal des activités</a>
+        <a data-nav="security" href="security.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-500 hover:bg-gray-50 font-medium text-sm transition-colors">Centre de sécurité</a>
+        <a data-nav="settings" href="settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-500 hover:bg-gray-50 font-medium text-sm transition-colors">Paramètres</a>
+      </nav>
+    </aside>
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-white border-b border-gray-100 flex items-center justify-between px-4 lg:px-8 gap-4">
+        <button id="menu-btn" type="button" class="lg:hidden p-2 rounded-lg hover:bg-gray-100" aria-label="Menu"><svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div id="user-menu" class="relative ml-auto">
+          <button id="user-menu-btn" type="button" class="flex items-center gap-2 pl-2 pr-3 py-1 rounded-xl hover:bg-gray-50 transition-colors" aria-expanded="false" aria-controls="user-menu-dropdown" aria-label="Menu utilisateur">
+            <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center text-sm font-semibold text-btn" data-user-initials>--</div>
+            <div class="text-left min-w-0 max-w-[9rem] sm:max-w-none">
+              <p class="text-sm font-medium text-cta leading-tight truncate" data-user-name>Utilisateur</p>
+              <p class="text-xs text-gray-400 truncate hidden sm:block" data-user-role>Rôle</p>
+            </div>
+            <svg class="w-4 h-4 text-gray-400 hidden sm:block shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="user-menu-dropdown" class="hidden absolute right-0 top-full mt-2 w-48 bg-white border border-gray-100 rounded-xl shadow-lg py-1 z-50">
+            <a href="profile.html" class="block px-4 py-2.5 text-sm font-medium text-cta hover:bg-gray-50">Voir profil</a>
+            <a href="#" data-logout class="block px-4 py-2.5 text-sm font-medium text-red-500 hover:bg-red-50">Déconnexion</a>
+          </div>
+        </div>
+      </header>
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 overflow-x-hidden overflow-y-auto max-w-2xl mx-auto w-full">
+        <h1 class="text-2xl font-bold text-cta mb-2">Paramètres du compte</h1>
+        <p class="text-sm text-gray-500 mb-8">Personnalisez votre expérience Janus Vault.</p>
+
+        <div class="bg-white rounded-2xl border border-gray-100 divide-y divide-gray-50">
+          <div class="p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div><p class="font-medium text-cta">Notifications par email</p><p class="text-xs text-gray-400 mt-0.5">Alertes de connexion et activité</p></div>
+            <input type="checkbox" checked class="w-5 h-5 accent-[#181818]">
+          </div>
+          <div class="p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div><p class="font-medium text-cta">Langue</p><p class="text-xs text-gray-400 mt-0.5">Interface de l'application</p></div>
+            <select class="text-sm border border-gray-200 rounded-lg px-3 py-1.5 outline-none"><option>Français</option><option>English</option></select>
+          </div>
+          <div class="p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div><p class="font-medium text-cta">Déconnexion automatique</p><p class="text-xs text-gray-400 mt-0.5">Après inactivité</p></div>
+            <select class="text-sm border border-gray-200 rounded-lg px-3 py-1.5 outline-none"><option>30 min</option><option>1 h</option><option>4 h</option></select>
+          </div>
+          <div class="p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div><p class="font-medium text-cta">Exporter mes données</p><p class="text-xs text-gray-400 mt-0.5">Télécharger une copie de vos métadonnées</p></div>
+            <button class="text-sm font-medium text-btn hover:opacity-80">Exporter</button>
+          </div>
+          <div class="p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div><p class="font-medium text-red-500">Supprimer le compte</p><p class="text-xs text-gray-400 mt-0.5">Action irréversible</p></div>
+            <button class="text-sm font-medium text-red-500 hover:opacity-80">Supprimer</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

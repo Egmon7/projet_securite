@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Utilisateurs — Admin Janus Vault</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','system-ui','sans-serif']},colors:{btn:'#181818',cta:'#100f12'}}}}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body data-role="admin" data-admin-area data-page="users" class="font-sans bg-gray-50 text-gray-900 antialiased overflow-x-hidden">
+  <div id="sidebar-overlay" class="fixed inset-0 bg-black/40 z-40 hidden lg:hidden"></div>
+  <div class="flex min-h-screen">
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-[min(17rem,85vw)] sm:w-64 bg-white border-r border-gray-100 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="h-16 flex items-center gap-2 px-4 sm:px-6 border-b border-gray-100 min-w-0"><a href="../index.html" class="font-bold text-cta text-base sm:text-lg truncate">Janus Vault</a><span class="text-xs bg-gray-100 text-cta px-2 py-0.5 rounded-lg shrink-0">Admin</span></div>
+      <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto">
+        <a data-nav="dashboard" href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-500 hover:bg-gray-50 font-medium text-sm transition-colors">Tableau de bord</a>
+        <a data-nav="users" href="users.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-500 hover:bg-gray-50 font-medium text-sm transition-colors">Utilisateurs</a>
+        <a data-nav="logs" href="logs.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-500 hover:bg-gray-50 font-medium text-sm transition-colors">Journaux d'activité</a>
+        <a data-nav="documents" href="documents.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-500 hover:bg-gray-50 font-medium text-sm transition-colors">Métadonnées documents</a>
+        <a data-nav="alerts" href="alerts.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-500 hover:bg-gray-50 font-medium text-sm transition-colors">Alertes sécurité</a>
+        <a data-nav="settings" href="settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-500 hover:bg-gray-50 font-medium text-sm transition-colors">Paramètres application</a>
+      </nav>
+    </aside>
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-white border-b border-gray-100 flex items-center justify-between px-4 lg:px-8 gap-4">
+        <button id="menu-btn" type="button" class="lg:hidden p-2 rounded-lg hover:bg-gray-100" aria-label="Menu"><svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div id="user-menu" class="relative ml-auto">
+          <button id="user-menu-btn" type="button" class="flex items-center gap-2 pl-2 pr-3 py-1 rounded-xl hover:bg-gray-50 transition-colors" aria-expanded="false" aria-controls="user-menu-dropdown" aria-label="Menu utilisateur">
+            <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center text-sm font-semibold text-btn" data-user-initials>--</div>
+            <div class="text-left min-w-0 max-w-[9rem] sm:max-w-none">
+              <p class="text-sm font-medium text-cta leading-tight truncate" data-user-name>Admin</p>
+              <p class="text-xs text-gray-400 truncate hidden sm:block" data-user-role>Administrateur</p>
+            </div>
+            <svg class="w-4 h-4 text-gray-400 hidden sm:block shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="user-menu-dropdown" class="hidden absolute right-0 top-full mt-2 w-48 bg-white border border-gray-100 rounded-xl shadow-lg py-1 z-50">
+            <a href="settings.html" class="block px-4 py-2.5 text-sm font-medium text-cta hover:bg-gray-50">Voir profil</a>
+            <a href="#" data-logout class="block px-4 py-2.5 text-sm font-medium text-red-500 hover:bg-red-50">Déconnexion</a>
+          </div>
+        </div>
+      </header>
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 overflow-x-hidden overflow-y-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+          <div><h1 class="text-xl sm:text-2xl font-bold text-cta">Gestion des utilisateurs</h1><p class="text-sm text-gray-500 mt-1">Créer, modifier, désactiver des comptes et attribuer des rôles.</p></div>
+          <button class="w-full sm:w-auto px-5 py-2.5 text-sm font-semibold text-white bg-btn rounded-xl hover:opacity-90">Créer un compte</button>
+        </div>
+        <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+          <div class="p-4 border-b border-gray-100"><input type="text" placeholder="Rechercher un utilisateur..." class="w-full max-w-sm px-4 py-2 text-sm border border-gray-200 rounded-xl outline-none"></div>
+          <div class="table-wrap overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-gray-50"><tr>
+                <th class="text-left px-5 py-3 font-semibold text-cta">Utilisateur</th>
+                <th class="text-left px-5 py-3 font-semibold text-cta">Rôle</th>
+                <th class="text-left px-5 py-3 font-semibold text-cta">MFA</th>
+                <th class="text-left px-5 py-3 font-semibold text-cta">Statut</th>
+                <th class="text-right px-5 py-3 font-semibold text-cta">Actions</th>
+              </tr></thead>
+              <tbody class="divide-y divide-gray-50">
+                <tr class="hover:bg-gray-50"><td class="px-5 py-4"><p class="font-medium text-cta">Jean Dupont</p><p class="text-xs text-gray-400">jean.dupont@email.com</p></td><td class="px-5 py-4"><select class="text-sm border border-gray-200 rounded-lg px-2 py-1"><option selected>Utilisateur</option><option>Admin</option></select></td><td class="px-5 py-4 text-green-600">Activé</td><td class="px-5 py-4"><span class="px-2 py-0.5 bg-green-50 text-green-700 text-xs rounded-lg">Actif</span></td><td class="px-5 py-4 text-right"><div class="flex items-center justify-end gap-1"><button type="button" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-btn" title="Modifier" aria-label="Modifier"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button><button type="button" class="p-2 rounded-lg text-gray-500 hover:bg-red-50 hover:text-red-500" title="Désactiver" aria-label="Désactiver"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg></button></div></td></tr>
+                <tr class="hover:bg-gray-50"><td class="px-5 py-4"><p class="font-medium text-cta">Sophie Martin</p><p class="text-xs text-gray-400">s.martin@email.com</p></td><td class="px-5 py-4"><select class="text-sm border border-gray-200 rounded-lg px-2 py-1"><option selected>Utilisateur</option><option>Admin</option></select></td><td class="px-5 py-4 text-green-600">Activé</td><td class="px-5 py-4"><span class="px-2 py-0.5 bg-green-50 text-green-700 text-xs rounded-lg">Actif</span></td><td class="px-5 py-4 text-right"><div class="flex items-center justify-end gap-1"><button type="button" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-btn" title="Modifier" aria-label="Modifier"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button><button type="button" class="p-2 rounded-lg text-gray-500 hover:bg-red-50 hover:text-red-500" title="Désactiver" aria-label="Désactiver"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg></button></div></td></tr>
+                <tr class="hover:bg-gray-50"><td class="px-5 py-4"><p class="font-medium text-cta">Karim Diallo</p><p class="text-xs text-gray-400">k.diallo@email.com</p></td><td class="px-5 py-4"><select class="text-sm border border-gray-200 rounded-lg px-2 py-1"><option selected>Utilisateur</option><option>Admin</option></select></td><td class="px-5 py-4 text-red-500">Désactivé</td><td class="px-5 py-4"><span class="px-2 py-0.5 bg-red-50 text-red-700 text-xs rounded-lg">Inactif</span></td><td class="px-5 py-4 text-right"><div class="flex items-center justify-end gap-1"><button type="button" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-btn" title="Modifier" aria-label="Modifier"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button><button type="button" class="p-2 rounded-lg text-gray-500 hover:bg-green-50 hover:text-green-600" title="Activer" aria-label="Activer"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></button></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="../js/auth.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

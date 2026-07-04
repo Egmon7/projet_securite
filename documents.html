@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes documents — Janus Vault</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','system-ui','sans-serif']},colors:{btn:'#181818',cta:'#100f12'}}}}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-role="user" data-page="documents" class="font-sans bg-gray-50 text-gray-900 antialiased overflow-x-hidden">
+  <div id="sidebar-overlay" class="fixed inset-0 bg-black/40 z-40 hidden lg:hidden"></div>
+  <div class="flex min-h-screen">
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-[min(17rem,85vw)] sm:w-64 bg-white border-r border-gray-100 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="h-16 flex items-center px-4 sm:px-6 border-b border-gray-100 min-w-0"><a href="index.html" class="font-bold text-cta text-base sm:text-lg truncate">Janus Vault</a></div>
+      <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto">
+        <a data-nav="dashboard" href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-500 hover:bg-gray-50 font-medium text-sm transition-colors">Tableau de bord</a>
+        <a data-nav="documents" href="documents.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-500 hover:bg-gray-50 font-medium text-sm transition-colors">Mes documents</a>
+        <a data-nav="activity" href="activity.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-500 hover:bg-gray-50 font-medium text-sm transition-colors">Journal des activités</a>
+        <a data-nav="security" href="security.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-500 hover:bg-gray-50 font-medium text-sm transition-colors">Centre de sécurité</a>
+        <a data-nav="settings" href="settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-500 hover:bg-gray-50 font-medium text-sm transition-colors">Paramètres</a>
+      </nav>
+    </aside>
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-white border-b border-gray-100 flex items-center justify-between px-4 lg:px-8 gap-4">
+        <div class="flex items-center gap-4 flex-1">
+          <button id="menu-btn" type="button" class="lg:hidden p-2 rounded-lg hover:bg-gray-100" aria-label="Menu"><svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          <div class="hidden sm:flex items-center flex-1 max-w-md bg-gray-50 rounded-xl px-4 py-2.5 gap-3">
+            <svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input type="text" placeholder="Rechercher un document..." class="flex-1 bg-transparent text-sm outline-none placeholder-gray-400">
+          </div>
+        </div>
+        <div id="user-menu" class="relative">
+          <button id="user-menu-btn" type="button" class="flex items-center gap-2 pl-2 pr-3 py-1 rounded-xl hover:bg-gray-50 transition-colors" aria-expanded="false" aria-controls="user-menu-dropdown" aria-label="Menu utilisateur">
+            <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center text-sm font-semibold text-btn" data-user-initials>--</div>
+            <div class="text-left min-w-0 max-w-[9rem] sm:max-w-none">
+              <p class="text-sm font-medium text-cta leading-tight truncate" data-user-name>Utilisateur</p>
+              <p class="text-xs text-gray-400 truncate hidden sm:block" data-user-role>Rôle</p>
+            </div>
+            <svg class="w-4 h-4 text-gray-400 hidden sm:block shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="user-menu-dropdown" class="hidden absolute right-0 top-full mt-2 w-48 bg-white border border-gray-100 rounded-xl shadow-lg py-1 z-50">
+            <a href="profile.html" class="block px-4 py-2.5 text-sm font-medium text-cta hover:bg-gray-50">Voir profil</a>
+            <a href="#" data-logout class="block px-4 py-2.5 text-sm font-medium text-red-500 hover:bg-red-50">Déconnexion</a>
+          </div>
+        </div>
+      </header>
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 overflow-x-hidden overflow-y-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-bold text-cta">Mes documents</h1>
+            <p class="mt-1 text-sm text-gray-500">Gérez, consultez et téléchargez vos documents chiffrés.</p>
+            <p class="text-xs text-gray-400 mt-1">Vous ne voyez que vos propres documents.</p>
+          </div>
+          <button type="button" data-open-upload class="w-full sm:w-auto px-5 py-2.5 text-sm font-semibold text-white bg-btn rounded-xl hover:opacity-90 text-center">Déposer un document</button>
+        </div>
+
+        <!-- Recherche & filtres -->
+        <div class="bg-white rounded-2xl border border-gray-100 p-4 mb-6 flex flex-col sm:flex-row gap-3">
+          <input type="text" placeholder="Rechercher un document..." class="flex-1 px-4 py-2.5 text-sm border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-gray-200">
+          <select class="px-4 py-2.5 text-sm border border-gray-200 rounded-xl outline-none text-gray-600">
+            <option>Tous les types</option><option>PDF</option><option>Image</option>
+          </select>
+          <select class="px-4 py-2.5 text-sm border border-gray-200 rounded-xl outline-none text-gray-600">
+            <option>Toutes les dates</option><option>7 derniers jours</option><option>30 derniers jours</option>
+          </select>
+        </div>
+
+        <!-- Liste -->
+        <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+          <div class="table-wrap overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-gray-50 border-b border-gray-100">
+                <tr>
+                  <th class="text-left px-5 py-3 font-semibold text-cta">Nom</th>
+                  <th class="text-left px-5 py-3 font-semibold text-cta">Type</th>
+                  <th class="text-left px-5 py-3 font-semibold text-cta">Taille</th>
+                  <th class="text-left px-5 py-3 font-semibold text-cta">Date</th>
+                  <th class="text-left px-5 py-3 font-semibold text-cta">Chiffrement</th>
+                  <th class="text-right px-5 py-3 font-semibold text-cta">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-50">
+                <tr class="hover:bg-gray-50">
+                  <td class="px-5 py-4 font-medium text-cta">Passeport.pdf</td>
+                  <td class="px-5 py-4 text-gray-500">PDF</td>
+                  <td class="px-5 py-4 text-gray-500">2.4 Mo</td>
+                  <td class="px-5 py-4 text-gray-500">04/07/2026</td>
+                  <td class="px-5 py-4"><span class="px-2 py-0.5 bg-green-50 text-green-700 text-xs rounded-lg">AES-256</span></td>
+                  <td class="px-5 py-4 text-right">
+                    <div class="flex items-center justify-end gap-1">
+                      <a href="document-view.html" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-btn" title="Consulter" aria-label="Consulter">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                      </a>
+                      <a href="#" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-btn" title="Télécharger" aria-label="Télécharger">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                      </a>
+                      <button type="button" class="p-2 rounded-lg text-gray-500 hover:bg-red-50 hover:text-red-500" title="Supprimer" aria-label="Supprimer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="px-5 py-4 font-medium text-cta">Carte_identité.pdf</td>
+                  <td class="px-5 py-4 text-gray-500">PDF</td>
+                  <td class="px-5 py-4 text-gray-500">1.1 Mo</td>
+                  <td class="px-5 py-4 text-gray-500">02/07/2026</td>
+                  <td class="px-5 py-4"><span class="px-2 py-0.5 bg-green-50 text-green-700 text-xs rounded-lg">AES-256</span></td>
+                  <td class="px-5 py-4 text-right">
+                    <div class="flex items-center justify-end gap-1">
+                      <a href="document-view.html" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-btn" title="Consulter" aria-label="Consulter">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                      </a>
+                      <a href="#" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-btn" title="Télécharger" aria-label="Télécharger">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                      </a>
+                      <button type="button" class="p-2 rounded-lg text-gray-500 hover:bg-red-50 hover:text-red-500" title="Supprimer" aria-label="Supprimer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="px-5 py-4 font-medium text-cta">Permis_conduire.pdf</td>
+                  <td class="px-5 py-4 text-gray-500">PDF</td>
+                  <td class="px-5 py-4 text-gray-500">890 Ko</td>
+                  <td class="px-5 py-4 text-gray-500">28/06/2026</td>
+                  <td class="px-5 py-4"><span class="px-2 py-0.5 bg-green-50 text-green-700 text-xs rounded-lg">AES-256</span></td>
+                  <td class="px-5 py-4 text-right">
+                    <div class="flex items-center justify-end gap-1">
+                      <a href="document-view.html" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-btn" title="Consulter" aria-label="Consulter">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                      </a>
+                      <a href="#" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-btn" title="Télécharger" aria-label="Télécharger">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                      </a>
+                      <button type="button" class="p-2 rounded-lg text-gray-500 hover:bg-red-50 hover:text-red-500" title="Supprimer" aria-label="Supprimer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal dépôt document -->
+  <div id="upload-modal" class="fixed inset-0 z-[60] hidden" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title">
+    <div class="absolute inset-0 bg-black/50" data-close-upload></div>
+    <div class="absolute inset-0 flex items-center justify-center p-4 overflow-y-auto">
+      <div class="bg-white rounded-2xl border border-gray-100 shadow-xl w-full max-w-lg p-6 sm:p-8 relative my-auto">
+        <button type="button" data-close-upload class="absolute top-4 right-4 p-1 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100" aria-label="Fermer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <h2 id="upload-modal-title" class="text-xl font-bold text-cta pr-8">Déposer un document</h2>
+        <p class="mt-1 text-sm text-gray-500">Votre fichier sera chiffré en AES-256 avant stockage.</p>
+        <form id="upload-form" class="mt-6 space-y-5">
+          <div class="border-2 border-dashed border-gray-200 rounded-2xl p-6 sm:p-8 text-center hover:border-gray-300 transition-colors">
+            <svg class="w-10 h-10 text-gray-300 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            <p class="text-sm font-medium text-cta">Glissez votre fichier ici</p>
+            <p class="text-xs text-gray-400 mt-1">PDF, JPEG, PNG — max 10 Mo</p>
+            <input type="file" required class="mt-4 text-sm text-gray-500 w-full">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-cta mb-2">Nom du document</label>
+            <input type="text" placeholder="Ex : Passeport 2026" required class="w-full px-4 py-3 text-sm border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-gray-200">
+          </div>
+          <div class="p-4 bg-gray-50 rounded-xl border border-gray-100">
+            <p class="text-sm font-medium text-cta">Chiffrement automatique</p>
+            <p class="text-xs text-gray-500 mt-1">Le document sera chiffré avec AES-256-GCM avant enregistrement.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <button type="submit" class="flex-1 py-3 text-sm font-semibold text-white bg-btn rounded-xl hover:opacity-90">Déposer et chiffrer</button>
+            <button type="button" data-close-upload class="flex-1 py-3 text-sm font-semibold text-cta border border-gray-200 rounded-xl hover:bg-gray-50">Annuler</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/upload-modal.js"></script>
+</body>
+</html>
